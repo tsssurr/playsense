@@ -23,19 +23,19 @@
     </div>
   </div>
 
-  <form method="POST" action="{{ url_for('index') }}" id="predictForm">
+  <form method="POST" action="{{ url_for('predict') }}" id="predictForm">
 
     <!-- Model Selection -->
     <div class="form-group">
       <label for="model_choice" class="form-label">Pilih Algoritma Klasifikasi:</label>
       <select id="model_choice" name="model_choice" class="form-select" style="font-weight: 600;">
-        <option value="rf" {% if form_data and form_data.model_choice=='rf' %}selected{% endif %}>🌲 Random Forest
+        <option value="rf" {% if form_data and form_data.model_choice=='rf' %}selected{% endif %}>Random Forest
           (Akurasi: 84.8% - Rekomendasi)</option>
-        <option value="c45" {% if form_data and form_data.model_choice=='c45' %}selected{% endif %}>🌳 C4.5 Decision
+        <option value="c45" {% if form_data and form_data.model_choice=='c45' %}selected{% endif %}>C4.5 Decision
           Tree (Entropy, Akurasi: 84.8%)</option>
-        <option value="knn" {% if form_data and form_data.model_choice=='knn' %}selected{% endif %}>📍 K-Nearest
+        <option value="knn" {% if form_data and form_data.model_choice=='knn' %}selected{% endif %}>K-Nearest
           Neighbor / KNN (k=5, Akurasi: 77.8%)</option>
-        <option value="all" {% if form_data and form_data.model_choice=='all' %}selected{% endif %}>⚡ Bandingkan Ketiga
+        <option value="all" {% if form_data and form_data.model_choice=='all' %}selected{% endif %}>Bandingkan Ketiga
           Model Sekaligus (Multi-Model Comparison)</option>
       </select>
     </div>

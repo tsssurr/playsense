@@ -153,8 +153,13 @@ latest_batch_df = None
 # ROUTES
 # ==========================================
 
-@app.route("/", methods=["GET", "POST"])
-def index():
+@app.route("/")
+def landing():
+    return render_template("landing.html")
+
+
+@app.route("/predict", methods=["GET", "POST"])
+def predict():
     result = None
     form_data = {}
 

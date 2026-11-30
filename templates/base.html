@@ -25,21 +25,23 @@
   <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="{{ url_for('index') }}" class="nav-brand">
+      <a href="{{ url_for('landing') }}" class="nav-brand">
         <span>PlaySense</span>
-        <span class="brand-badge">ESRB-Rating</span>
+        <span class="brand-badge">ESRB-CLASSIFIER</span>
       </a>
       <ul class="nav-links">
-        <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">🎯 Prediksi
+        <li><a href="{{ url_for('landing') }}"
+            class="{% if request.endpoint == 'landing' %}active{% endif %}">Beranda</a></li>
+        <li><a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Prediksi
             Game</a></li>
-        <li><a href="{{ url_for('batch') }}" class="{% if request.endpoint == 'batch' %}active{% endif %}">📁 Prediksi
+        <li><a href="{{ url_for('batch') }}" class="{% if request.endpoint == 'batch' %}active{% endif %}">Prediksi
             Batch</a></li>
-        <li><a href="{{ url_for('evaluation') }}" class="{% if request.endpoint == 'evaluation' %}active{% endif %}">📊
-            Evaluasi Model</a></li>
-        <li><a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">🗄️
-            Riwayat Database</a></li>
+        <li><a href="{{ url_for('evaluation') }}"
+            class="{% if request.endpoint == 'evaluation' %}active{% endif %}">Evaluasi Model</a></li>
+        <li><a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">Riwayat
+            Database</a></li>
         <li><a href="{{ url_for('dataset_view') }}"
-            class="{% if request.endpoint == 'dataset_view' %}active{% endif %}">📖 Dataset & Info</a></li>
+            class="{% if request.endpoint == 'dataset_view' %}active{% endif %}">Dataset & Info</a></li>
       </ul>
     </div>
   </nav>

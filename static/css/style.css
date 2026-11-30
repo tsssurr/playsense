@@ -701,3 +701,120 @@ code {
   font-size: 0.8rem;
   color: var(--text-4);
 }
+
+/* ===================================================
+   LANDING PAGE (HERO + WAVE + 3 STEPS)
+   =================================================== */
+.landing-page {
+  border: var(--border-thickness) solid var(--border);
+  background-color: var(--bg-4);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3rem 2.5rem 2rem 2.5rem;
+}
+
+.landing-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.landing-title {
+  font-size: 3.1rem;
+  font-weight: 500;
+  color: var(--text-1);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.landing-desc-box {
+  background-color: var(--bg-3);
+  border: var(--border-thickness) solid var(--border);
+  padding: 1.25rem 1.4rem;
+  font-size: 0.92rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 1.4rem;
+}
+
+.landing-cta {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.landing-wave {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.landing-wave svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+}
+
+.landing-steps-section {
+  background-color: var(--bg-3);
+  padding: 2rem 2.5rem 2.75rem 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.landing-step-card {
+  background-color: var(--bg-4);
+  border: var(--border-thickness) solid var(--border);
+  padding: 1.5rem;
+  transition: border-color var(--transition-fast);
+}
+
+.landing-step-card:hover {
+  border-color: var(--accent-2);
+}
+
+.step-number {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--accent-1);
+  margin-bottom: 0.6rem;
+}
+
+.landing-step-card h3 {
+  font-size: 1.02rem;
+  color: var(--text-1);
+  margin-bottom: 0.5rem;
+}
+
+.landing-step-card p {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  line-height: 1.55;
+}
+
+@media (max-width: 850px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem 1.5rem 1.25rem;
+    text-align: center;
+  }
+
+  .landing-title {
+    font-size: 2.3rem;
+  }
+
+  .landing-steps-section {
+    padding: 1.5rem 1.25rem 2rem 1.25rem;
+  }
+}

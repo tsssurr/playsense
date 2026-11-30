@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="landing-hero">
+    <div class="landing-hero-visual">
+      <!-- Minimalist TUI / Gaming ESRB Illustration -->
+      <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg" aria-label="Ilustrasi PlaySense ESRB">
+        <!-- Outer Terminal Frame -->
+        <rect x="20" y="20" width="380" height="280" fill="var(--bg-3)" stroke="var(--accent-2)" stroke-width="2"/>
+        <rect x="20" y="20" width="380" height="28" fill="var(--bg-2)" stroke="var(--border)" stroke-width="2"/>
+        <circle cx="38" cy="34" r="4" fill="var(--red-2)"/>
+        <circle cx="54" cy="34" r="4" fill="var(--yellow-2)"/>
+        <circle cx="70" cy="34" r="4" fill="var(--green-2)"/>
+        <text x="90" y="38" fill="var(--text-3)" font-family="'DM Mono', monospace" font-size="11">playsense://esrb-classifier</text>
+
+        <!-- Gamepad Silhouette -->
+        <path d="M125 115 C105 115 90 135 85 165 C82 185 92 202 108 202 C120 202 128 190 138 180 L282 180 C292 190 300 202 312 202 C328 202 338 185 335 165 C330 135 315 115 295 115 Z"
+              fill="var(--bg-4)" stroke="var(--accent-1)" stroke-width="2.5"/>
+        <!-- D-Pad -->
+        <rect x="122" y="138" width="12" height="32" fill="var(--accent-2)"/>
+        <rect x="112" y="148" width="32" height="12" fill="var(--accent-2)"/>
+        <!-- Action Buttons -->
+        <circle cx="288" cy="140" r="6" fill="var(--green-2)"/>
+        <circle cx="304" cy="154" r="6" fill="var(--red-2)"/>
+        <circle cx="288" cy="168" r="6" fill="var(--blue-2)"/>
+        <circle cx="272" cy="154" r="6" fill="var(--yellow-2)"/>
+        <!-- Center Indicator -->
+        <rect x="192" y="146" width="36" height="14" fill="var(--bg-2)" stroke="var(--accent-3)" stroke-width="1.5"/>
+
+        <!-- ESRB Rating Chips Row -->
+        <g font-family="'DM Mono', monospace" font-weight="500" font-size="14" text-anchor="middle">
+          <rect x="52" y="230" width="66" height="44" fill="oklch(70% 0.12 170 / 0.14)" stroke="var(--green-2)" stroke-width="2"/>
+          <text x="85" y="257" fill="var(--green-1)">E</text>
+
+          <rect x="134" y="230" width="66" height="44" fill="oklch(70% 0.11 215 / 0.14)" stroke="var(--blue-2)" stroke-width="2"/>
+          <text x="167" y="257" fill="var(--blue-1)">ET</text>
+
+          <rect x="216" y="230" width="66" height="44" fill="oklch(75% 0.12 90 / 0.14)" stroke="var(--yellow-2)" stroke-width="2"/>
+          <text x="249" y="257" fill="var(--yellow-1)">T</text>
+
+          <rect x="298" y="230" width="66" height="44" fill="oklch(70% 0.13 0 / 0.14)" stroke="var(--red-2)" stroke-width="2"/>
+          <text x="331" y="257" fill="var(--red-1)">M</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="landing-hero-content">
+      <h1 class="landing-title">PlaySense</h1>
+
+      <div class="landing-desc-box">
+        Asisten Machine Learning untuk klasifikasi rating usia video game berdasarkan standar
+        <strong>ESRB</strong> (E, ET, T, M) menggunakan algoritma Random Forest, C4.5 Decision Tree,
+        dan K-Nearest Neighbor dari 31 <em>content descriptors</em>.
+      </div>
+
+      <a href="{{ url_for('predict') }}" class="btn btn-primary landing-cta">
+        Mulai Sekarang
+      </a>
+    </div>
+  </section>
+
+  <!-- Subtle Wave Divider -->
+  <div class="landing-wave" aria-hidden="true">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1140,44 1200,30 L1200,72 L0,72 Z" fill="var(--bg-3)" opacity="0.55"/>
+      <path d="M0,48 C350,12 750,72 1200,32 L1200,72 L0,72 Z" fill="var(--bg-3)"/>
+    </svg>
+  </div>
+
+  <!-- 3-Step Cards Section -->
+  <section class="landing-steps-section">
+    <div class="grid-3">
+      <div class="landing-step-card">
+        <div class="step-number">1</div>
+        <h3>Pilih Algoritma</h3>
+        <p>Tentukan model klasifikasi yang ingin digunakan: Random Forest, C4.5 Decision Tree, KNN, atau bandingkan ketiganya sekaligus.</p>
+      </div>
+
+      <div class="landing-step-card">
+        <div class="step-number">2</div>
+        <h3>Pilih Content Descriptors</h3>
+        <p>Centang deskriptor konten yang terkandung pada game seperti kekerasan, darah, bahasa kasar, konten dewasa, atau substansi.</p>
+      </div>
+
+      <div class="landing-step-card">
+        <div class="step-number">3</div>
+        <h3>Terima Hasil Klasifikasi</h3>
+        <p>Dapatkan prediksi rating ESRB (E, ET, T, M), tingkat keyakinan model (confidence score), dan simpan otomatis ke riwayat.</p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
