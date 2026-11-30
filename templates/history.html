@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Riwayat Database Prediksi (SQLite3){% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🗄️ Riwayat Database Prediksi (SQLite3)</h1>
+  <p>Seluruh riwayat prediksi tersimpan secara permanen pada basis data lokal <code>database/esrb_history.db</code>.</p>
+</div>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div style="flex: 1; min-width: 260px; max-width: 400px;">
+      <input type="text" id="historySearch" class="form-input" placeholder="🔍 Cari deskriptor, rating, atau model...">
+    </div>
+
+    <div style="display: flex; gap: 0.5rem;">
+      {% if history_records %}
+      <a href="{{ url_for('export_history') }}" class="btn btn-secondary btn-sm">
+        💾 Unduh Log Riwayat (CSV)
+      </a>
+      <form method="POST" action="{{ url_for('clear_history') }}" onsubmit="return confirm('Apakah kamu yakin ingin menghapus seluruh catatan riwayat di database?');" style="margin: 0;">
+        <button type="submit" class="btn btn-danger btn-sm">
+          🗑️ Bersihkan Database
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if history_records %}
+  <div class="table-responsive">
+    <table class="custom-table" id="historyTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Waktu Prediksi</th>
+          <th>Deskriptor Terdeteksi</th>
+          <th>Model Digunakan</th>
+          <th>Rating Prediksi</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in history_records %}
+        <tr>
+          <td style="color: var(--text-muted);">#{{ row.id }}</td>
+          <td style="font-size: 0.825rem; color: var(--text-secondary); white-space: nowrap;">
+            {{ row.timestamp }}
+          </td>
+          <td style="font-size: 0.8rem; color: var(--text-secondary); max-width: 250px;">
+            {% if row.selected_features %}
+              {{ row.selected_features }}
+            {% else %}
+              <em style="color: var(--text-muted);">No Descriptors</em>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge-pill" style="background-color: var(--bg-card-subtle); color: var(--text-secondary); font-size: 0.75rem;">
+              {{ row.model_used }}
+            </span>
+          </td>
+          <td>
+            <span class="badge-pill badge-{{ row.predicted_rating }}">
+              {{ row.predicted_rating }}
+            </span>
+          </td>
+          <td style="font-weight: 600;">{{ "%.1f"|format(row.confidence) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div style="text-align: center; padding: 3rem 1rem;">
+    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📂</div>
+    <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.35rem;">Belum Ada Riwayat Prediksi</h3>
+    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+      Silakan lakukan prediksi game pertama kamu di halaman formulir prediksi.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">Mulai Prediksi Sekarang &rarr;</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

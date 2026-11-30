@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PlaySense{% endblock %} - Video Game ESRB Rating Predictor</title>
+
+  <!-- Google Fonts: DM Mono (system24 TUI style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Chart.js for visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="nav-brand">
+        <span>PlaySense</span>
+        <span class="brand-badge">ESRB-Rating</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">🎯 Prediksi
+            Game</a></li>
+        <li><a href="{{ url_for('batch') }}" class="{% if request.endpoint == 'batch' %}active{% endif %}">📁 Prediksi
+            Batch</a></li>
+        <li><a href="{{ url_for('evaluation') }}" class="{% if request.endpoint == 'evaluation' %}active{% endif %}">📊
+            Evaluasi Model</a></li>
+        <li><a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">🗄️
+            Riwayat Database</a></li>
+        <li><a href="{{ url_for('dataset_view') }}"
+            class="{% if request.endpoint == 'dataset_view' %}active{% endif %}">📖 Dataset & Info</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <strong>PlaySense: Video Game Rating Classification System</strong><br>
+      <span style="color: var(--text-muted);">Project Akhir Sains Data &bull; Informatika Universitas
+        Udayana</span>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

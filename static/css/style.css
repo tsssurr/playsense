@@ -1,0 +1,703 @@
+/* ===================================================
+   PLAYSENSE - SYSTEM24 TUI THEME
+   Inspired by refact0r/system24 (Vencord / Discord)
+   =================================================== */
+
+:root {
+  --font-main: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* system24 OKLCH Text Colors */
+  --text-0: var(--bg-4);
+  --text-1: oklch(95% 0 0);
+  --text-2: oklch(85% 0 0);
+  --text-3: oklch(75% 0 0);
+  --text-4: oklch(60% 0 0);
+  --text-5: oklch(40% 0 0);
+
+  /* system24 OKLCH Dark Surfaces */
+  --bg-1: oklch(31% 0 0);
+  --bg-2: oklch(27% 0 0);
+  --bg-3: oklch(23% 0 0);
+  --bg-4: oklch(19% 0 0);
+  --hover: oklch(54% 0 0 / 0.1);
+  --active: oklch(54% 0 0 / 0.2);
+  --active-2: oklch(54% 0 0 / 0.3);
+
+  /* system24 Base Palette */
+  --red-1: oklch(75% 0.13 0);
+  --red-2: oklch(70% 0.13 0);
+  --red-3: oklch(65% 0.13 0);
+  --red-4: oklch(60% 0.13 0);
+  --red-5: oklch(55% 0.13 0);
+
+  --green-1: oklch(75% 0.12 170);
+  --green-2: oklch(70% 0.12 170);
+  --green-3: oklch(65% 0.12 170);
+  --green-4: oklch(60% 0.12 170);
+  --green-5: oklch(55% 0.12 160);
+
+  --blue-1: oklch(75% 0.11 215);
+  --blue-2: oklch(70% 0.11 215);
+  --blue-3: oklch(65% 0.11 215);
+  --blue-4: oklch(60% 0.11 215);
+  --blue-5: oklch(55% 0.11 215);
+
+  --yellow-1: oklch(80% 0.12 90);
+  --yellow-2: oklch(75% 0.12 90);
+  --yellow-3: oklch(70% 0.12 90);
+  --yellow-4: oklch(65% 0.12 90);
+  --yellow-5: oklch(60% 0.12 90);
+
+  --purple-1: oklch(75% 0.12 310);
+  --purple-2: oklch(70% 0.12 310);
+  --purple-3: oklch(65% 0.12 310);
+  --purple-4: oklch(60% 0.12 310);
+  --purple-5: oklch(55% 0.12 310);
+
+  /* Accent Colors (Purple) */
+  --accent-1: var(--purple-1);
+  --accent-2: var(--purple-2);
+  --accent-3: var(--purple-3);
+  --accent-4: var(--purple-4);
+  --accent-5: var(--purple-5);
+
+  /* Borders & Layout */
+  --gap: 12px;
+  --border-thickness: 2px;
+  --border-light: var(--hover);
+  --border: var(--active);
+  --border-hover: var(--accent-2);
+
+  /* Semantic Aliases for Existing Templates */
+  --bg-app: var(--bg-4);
+  --bg-card: var(--bg-4);
+  --bg-card-subtle: var(--bg-3);
+  --bg-hover: var(--hover);
+
+  --border-subtle: var(--border);
+  --border-medium: var(--border);
+  --border-focus: var(--accent-2);
+
+  --text-primary: var(--text-1);
+  --text-secondary: var(--text-3);
+  --text-muted: var(--text-4);
+  --text-inverse: var(--bg-4);
+
+  --brand-primary: var(--accent-2);
+  --brand-primary-hover: var(--accent-1);
+  --brand-secondary: var(--text-4);
+
+  /* ESRB Rating Badges (TUI Dark) */
+  --rating-e-bg: oklch(70% 0.12 170 / 0.12);
+  --rating-e-text: var(--green-1);
+  --rating-e-border: var(--green-3);
+
+  --rating-et-bg: oklch(70% 0.11 215 / 0.12);
+  --rating-et-text: var(--blue-1);
+  --rating-et-border: var(--blue-3);
+
+  --rating-t-bg: oklch(75% 0.12 90 / 0.12);
+  --rating-t-text: var(--yellow-1);
+  --rating-t-border: var(--yellow-3);
+
+  --rating-m-bg: oklch(70% 0.13 0 / 0.12);
+  --rating-m-text: var(--red-1);
+  --rating-m-border: var(--red-3);
+
+  /* Unrounding: ON (Sharp TUI corners) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 0px;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.2s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  font-weight: 300;
+  letter-spacing: -0.05ch;
+  background-color: var(--bg-4);
+  color: var(--text-2);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+strong, b, h1, h2, h3, h4 {
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+code {
+  font-family: var(--font-main);
+  background-color: var(--bg-3);
+  color: var(--accent-1);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border);
+}
+
+/* Custom TUI Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-4);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-3);
+}
+
+/* ===================================================
+   NAVBAR (system24 top nav panel)
+   =================================================== */
+.navbar {
+  background-color: var(--bg-4);
+  border-bottom: var(--border-thickness) solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: border-color var(--transition-fast);
+}
+
+.navbar:hover {
+  border-bottom-color: var(--border-hover);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-1);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.05ch;
+}
+
+.brand-badge {
+  background-color: var(--accent-2);
+  color: var(--text-0);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-4);
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.nav-links a:hover {
+  color: var(--text-1);
+  background-color: var(--hover);
+  border-color: var(--border);
+}
+
+.nav-links a.active {
+  color: var(--accent-1);
+  background-color: var(--active);
+  border-color: var(--accent-3);
+  font-weight: 500;
+}
+
+/* ===================================================
+   LAYOUT & CONTAINERS
+   =================================================== */
+.main-wrapper {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 1.75rem auto;
+  padding: 0 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.05ch;
+  color: var(--text-1);
+  margin-bottom: 0.3rem;
+}
+
+.page-header p {
+  color: var(--text-4);
+  font-size: 0.9rem;
+}
+
+/* ===================================================
+   CARDS & PANELS (system24 bordered panels)
+   =================================================== */
+.card {
+  background-color: var(--bg-4);
+  border: var(--border-thickness) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: border-color var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--accent-1);
+  margin-bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Grid helpers */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+@media (max-width: 850px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================================
+   FORM ELEMENTS
+   =================================================== */
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 0.45rem;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: var(--border-thickness) solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--text-1);
+  background-color: var(--bg-3);
+  outline: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: var(--text-5);
+}
+
+.form-input:focus, .form-select:focus {
+  border-color: var(--accent-2);
+  background-color: var(--bg-2);
+}
+
+.form-select option {
+  background-color: var(--bg-3);
+  color: var(--text-1);
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-4);
+  margin-top: 0.35rem;
+}
+
+/* Category Tabs in Form */
+.category-tabs {
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: var(--border-thickness) solid var(--border);
+  margin-bottom: 1.15rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--text-4);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text-1);
+  background-color: var(--hover);
+  border-color: var(--border);
+}
+
+.tab-btn.active {
+  color: var(--accent-1);
+  background-color: var(--active);
+  border-color: var(--accent-2);
+  font-weight: 500;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Feature Checkbox Chips */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.65rem;
+}
+
+.feature-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.feature-chip:hover {
+  background-color: var(--bg-2);
+  border-color: var(--accent-3);
+}
+
+.feature-chip input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent-2);
+  margin-right: 0.7rem;
+  cursor: pointer;
+}
+
+.feature-chip.checked {
+  background-color: oklch(70% 0.12 310 / 0.12);
+  border-color: var(--accent-2);
+}
+
+.feature-chip.checked .chip-text {
+  color: var(--accent-1);
+}
+
+.chip-text {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-3);
+  color: var(--text-0);
+  border-color: var(--accent-2);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-2);
+  border-color: var(--accent-1);
+}
+
+.btn-secondary {
+  background-color: var(--bg-2);
+  color: var(--text-2);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-1);
+  color: var(--text-1);
+  border-color: var(--accent-2);
+}
+
+.btn-danger {
+  background-color: oklch(70% 0.13 0 / 0.12);
+  color: var(--red-1);
+  border-color: var(--red-4);
+}
+
+.btn-danger:hover {
+  background-color: oklch(70% 0.13 0 / 0.25);
+  border-color: var(--red-2);
+}
+
+.btn-sm {
+  padding: 0.38rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* ===================================================
+   RESULT CARD
+   =================================================== */
+.result-box {
+  background-color: var(--bg-4);
+  border: var(--border-thickness) solid var(--accent-3);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.result-box:hover {
+  border-color: var(--accent-1);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
+}
+
+.rating-badge-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-lg);
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: -0.05ch;
+  border: var(--border-thickness) solid;
+}
+
+.badge-E {
+  background-color: var(--rating-e-bg);
+  color: var(--rating-e-text);
+  border-color: var(--rating-e-border);
+}
+
+.badge-ET {
+  background-color: var(--rating-et-bg);
+  color: var(--rating-et-text);
+  border-color: var(--rating-et-border);
+}
+
+.badge-T {
+  background-color: var(--rating-t-bg);
+  color: var(--rating-t-text);
+  border-color: var(--rating-t-border);
+}
+
+.badge-M {
+  background-color: var(--rating-m-bg);
+  color: var(--rating-m-text);
+  border-color: var(--rating-m-border);
+}
+
+.confidence-bar-wrapper {
+  margin: 1.15rem 0;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent-2);
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+/* ===================================================
+   DATA TABLES
+   =================================================== */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.custom-table th {
+  background-color: var(--bg-3);
+  color: var(--text-3);
+  font-weight: 500;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: var(--border-thickness) solid var(--border);
+}
+
+.custom-table td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.custom-table tr:hover td {
+  background-color: var(--hover);
+  color: var(--text-1);
+}
+
+/* Badge Pill */
+.badge-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+
+/* ===================================================
+   STAT CARDS
+   =================================================== */
+.stat-card {
+  background-color: var(--bg-4);
+  border: var(--border-thickness) solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  text-align: left;
+  transition: border-color var(--transition-fast);
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-4);
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-1);
+  letter-spacing: -0.05ch;
+}
+
+/* ===================================================
+   FOOTER
+   =================================================== */
+.footer {
+  margin-top: auto;
+  background-color: var(--bg-4);
+  border-top: var(--border-thickness) solid var(--border);
+  padding: 1.4rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-4);
+}

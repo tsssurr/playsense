@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Prediksi Batch (Upload CSV){% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>📁 Prediksi Batch via File CSV</h1>
+  <p>Klasifikasikan puluhan hingga ratusan judul game sekaligus hanya dengan mengunggah file CSV berformat deskriptor ESRB.</p>
+</div>
+
+<div class="grid-2">
+  <!-- Upload Box -->
+  <div class="card">
+    <h2 class="card-title">📤 Unggah Dokumen CSV</h2>
+    
+    {% if error %}
+    <div style="background-color: var(--rating-m-bg); color: var(--rating-m-text); padding: 0.85rem 1rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: 0.9rem; border: 1px solid var(--rating-m-border);">
+      ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('batch') }}" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="csv_file" class="form-label">Pilih Berkas CSV:</label>
+        <input type="file" id="csv_file" name="csv_file" accept=".csv" class="form-input" required>
+        <span class="form-hint">Format file harus berupa CSV yang memiliki kolom fitur deskriptor game.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="batch_model" class="form-label">Model yang Digunakan:</label>
+        <select id="batch_model" name="batch_model" class="form-select">
+          <option value="rf">🌲 Random Forest (Akurasi: 84.8%)</option>
+          <option value="c45">🌳 C4.5 Decision Tree (Akurasi: 84.8%)</option>
+          <option value="knn">📍 K-Nearest Neighbor / KNN (Akurasi: 77.8%)</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+        ⚡ Jalankan Prediksi Massal
+      </button>
+    </form>
+  </div>
+
+  <!-- Instruction & Template -->
+  <div class="card">
+    <h2 class="card-title">ℹ️ Panduan & Template Format</h2>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.25rem;">
+      Pastikan file CSV memiliki kolom <code>title</code>, <code>console</code>, serta kolom-kolom deskriptor (nilai 0 atau 1) seperti <code>violence</code>, <code>blood</code>, <code>language</code>, dsb.
+    </p>
+
+    <div style="background-color: var(--bg-card-subtle); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 1.5rem;">
+      <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;">Belum punya file pengujian?</h4>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Kamu bisa mengunduh sampel dataset uji (berisi 20 judul game dari data test) untuk langsung dicoba.
+      </p>
+      <a href="{{ url_for('download_sample_csv') }}" class="btn btn-secondary btn-sm">
+        📥 Unduh Contoh Sampel CSV
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Results Section if uploaded and processed -->
+{% if batch_results %}
+<div class="card" style="margin-top: 1.5rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+    <div>
+      <h2 class="card-title" style="margin-bottom: 0.25rem;">📋 Hasil Prediksi Batch ({{ batch_results|length }} Game)</h2>
+      <span style="font-size: 0.85rem; color: var(--text-muted);">Model yang digunakan: <strong>{{ used_model_label }}</strong></span>
+    </div>
+    <a href="{{ url_for('download_batch_result') }}" class="btn btn-primary btn-sm">
+      💾 Unduh File Hasil Prediksi (CSV)
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Judul Game</th>
+          <th>Platform</th>
+          <th>Prediksi Rating</th>
+          <th>Keterangan Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in batch_results %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td style="font-weight: 600;">{{ row.title }}</td>
+          <td>{{ 'Console' if row.console == 1 else 'PC/Non-Console' }}</td>
+          <td>
+            <span class="badge-pill badge-{{ row.predicted_rating }}">
+              {{ row.predicted_rating }}
+            </span>
+          </td>
+          <td style="color: var(--text-secondary);">{{ row.rating_desc }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
