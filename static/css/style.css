@@ -706,8 +706,8 @@ code {
    LANDING PAGE (HERO + WAVE + 3 STEPS)
    =================================================== */
 .landing-page {
-  border: var(--border-thickness) solid var(--border);
-  background-color: var(--bg-4);
+  border: none;
+  background-color: transparent;
 }
 
 .landing-hero {
@@ -715,7 +715,7 @@ code {
   grid-template-columns: 1fr 1.1fr;
   gap: 2.5rem;
   align-items: center;
-  padding: 3rem 2.5rem 2rem 2.5rem;
+  padding: 2rem 0 2.5rem 0;
 }
 
 .landing-hero-visual {
@@ -768,20 +768,20 @@ code {
 }
 
 .landing-steps-section {
-  background-color: var(--bg-3);
-  padding: 2rem 2.5rem 2.75rem 2.5rem;
-  border-top: 1px solid var(--border);
+  background-color: transparent;
+  padding: 1.5rem 0 2.5rem 0;
 }
 
 .landing-step-card {
-  background-color: var(--bg-4);
+  background-color: var(--bg-3);
   border: var(--border-thickness) solid var(--border);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   transition: border-color var(--transition-fast);
 }
 
 .landing-step-card:hover {
-  border-color: var(--accent-2);
+  border-color: var(--border-hover);
 }
 
 .step-number {
@@ -803,10 +803,54 @@ code {
   line-height: 1.55;
 }
 
+.landing-info-section {
+  background-color: transparent;
+  padding: 2rem 0 1rem 0;
+}
+
+.landing-section-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.landing-section-header h2 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 0.35rem;
+}
+
+.landing-section-header p {
+  font-size: 0.88rem;
+  color: var(--text-3);
+}
+
+.landing-info-section .stat-card,
+.landing-info-section .card {
+  background-color: var(--bg-3);
+}
+
+.landing-info-section .card:last-child {
+  margin-bottom: 0;
+}
+
+.esrb-info-card {
+  background-color: var(--bg-4);
+  border: var(--border-thickness) solid var(--border);
+  border-left-width: 4px;
+  padding: 1.15rem 1.25rem;
+  transition: border-color var(--transition-fast);
+}
+
+.esrb-info-card:hover {
+  border-color: var(--border-strong);
+}
+
 @media (max-width: 850px) {
   .landing-hero {
     grid-template-columns: 1fr;
-    padding: 2rem 1.25rem 1.5rem 1.25rem;
+    padding: 1.5rem 0;
     text-align: center;
   }
 
@@ -814,7 +858,8 @@ code {
     font-size: 2.3rem;
   }
 
-  .landing-steps-section {
-    padding: 1.5rem 1.25rem 2rem 1.25rem;
+  .landing-steps-section,
+  .landing-info-section {
+    padding: 1.5rem 0;
   }
 }

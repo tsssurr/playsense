@@ -9,7 +9,7 @@ from flask import (
     Flask, render_template, request, redirect,
     url_for, send_file, flash, session
 )
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 app = Flask(__name__)
 app.secret_key = "esrb-rating-secret-key-udayana-2026"
@@ -24,9 +24,9 @@ DB_PATH = os.path.join(DB_DIR, "esrb_history.db")
 # LOAD MODELS & METADATA
 # ==========================================
 try:
-    rf_model = joblib.load(os.path.join(MODEL_DIR, "random_forest_esrb.joblib"))
-    c45_model = joblib.load(os.path.join(MODEL_DIR, "c45_esrb.joblib"))
-    knn_model = joblib.load(os.path.join(MODEL_DIR, "knn_esrb.joblib"))
+    rf_model = joblib.load(os.path.join(MODEL_DIR, "random_forest_esrb_tuned.joblib"))
+    c45_model = joblib.load(os.path.join(MODEL_DIR, "c45_esrb_tuned.joblib"))
+    knn_model = joblib.load(os.path.join(MODEL_DIR, "knn_esrb_tuned.joblib"))
     feature_names = joblib.load(os.path.join(MODEL_DIR, "model_features.joblib"))
     print("Models and features loaded successfully.")
 except Exception as e:
@@ -165,16 +165,14 @@ def predict():
 
     if request.method == "POST":
         title = "Prediksi Rating"
-        console_val = 1
         model_choice = request.form.get("model_choice", "rf")
 
         # Collect checked features
         selected_features = []
         feature_vector = {col: 0 for col in feature_names}
-        feature_vector["console"] = console_val
 
         for col in feature_names:
-            if col != "console" and request.form.get(col) == "1":
+            if request.form.get(col) == "1":
                 feature_vector[col] = 1
                 selected_features.append(col)
 
@@ -200,14 +198,13 @@ def predict():
             c.execute("""
             INSERT INTO predictions (title, console, selected_features, model_used, predicted_rating, confidence)
             VALUES (?, ?, ?, ?, ?, ?)
-            """, (title, console_val, ", ".join(selected_features), active_model_name, pred, conf))
+            """, (title, 0, ", ".join(selected_features), active_model_name, pred, conf))
             conn.commit()
             conn.close()
 
             result = {
                 "is_comparison": False,
                 "title": title,
-                "console": console_val,
                 "model_name": active_model_name,
                 "predicted_rating": pred,
                 "confidence": conf,
@@ -235,14 +232,13 @@ def predict():
             c.execute("""
             INSERT INTO predictions (title, console, selected_features, model_used, predicted_rating, confidence)
             VALUES (?, ?, ?, ?, ?, ?)
-            """, (title, console_val, ", ".join(selected_features), "Comparison (RF Selected)", rf_res["predicted_rating"], rf_res["confidence"]))
+            """, (title, 0, ", ".join(selected_features), "Comparison (RF Selected)", rf_res["predicted_rating"], rf_res["confidence"]))
             conn.commit()
             conn.close()
 
             result = {
                 "is_comparison": True,
                 "title": title,
-                "console": console_val,
                 "model_name": "Multi-Model Comparison",
                 "comparison_results": comp_results,
                 "active_features": selected_features
@@ -315,7 +311,6 @@ def batch():
                     for _, row in df.iterrows():
                         batch_results.append({
                             "title": row.get("title", "Untitled"),
-                            "console": row.get("console", 1),
                             "predicted_rating": row["PREDICTED_ESRB_RATING"],
                             "rating_desc": row["RATING_DESCRIPTION"]
                         })
@@ -335,7 +330,7 @@ def batch():
 def download_sample_csv():
     test_csv_path = os.path.join(MODEL_DIR, "test_esrb.csv")
     test_df = pd.read_csv(test_csv_path)
-    sample_df = test_df.drop(columns=["esrb_rating"]).head(20)
+    sample_df = test_df.drop(columns=["console", "esrb_rating"]).head(20)
     
     buffer = io.BytesIO()
     sample_df.to_csv(buffer, index=False)
@@ -370,13 +365,25 @@ def evaluation():
     # Pre-calculated test set confusion matrices from 500 test samples
     test_csv_path = os.path.join(MODEL_DIR, "test_esrb.csv")
     test_df = pd.read_csv(test_csv_path)
-    X_test = test_df.drop(columns=["title", "esrb_rating"])
+    X_test = test_df.drop(columns=["title", "console", "esrb_rating"])
     y_true = test_df["esrb_rating"]
     labels = ["E", "ET", "M", "T"]
 
     rf_preds = rf_model.predict(X_test)
     c45_preds = c45_model.predict(X_test)
     knn_preds = knn_model.predict(X_test)
+
+    accuracies = {
+        "rf": float(accuracy_score(y_true, rf_preds)),
+        "c45": float(accuracy_score(y_true, c45_preds)),
+        "knn": float(accuracy_score(y_true, knn_preds)),
+    }
+
+    reports = {
+        "rf": classification_report(y_true, rf_preds, labels=labels, output_dict=True),
+        "c45": classification_report(y_true, c45_preds, labels=labels, output_dict=True),
+        "knn": classification_report(y_true, knn_preds, labels=labels, output_dict=True),
+    }
 
     cm_rf = confusion_matrix(y_true, rf_preds, labels=labels).tolist()
     cm_c45 = confusion_matrix(y_true, c45_preds, labels=labels).tolist()
@@ -400,7 +407,9 @@ def evaluation():
     return render_template(
         "evaluation.html",
         confusion_matrices=confusion_matrices,
-        distribution_data=distribution_data
+        distribution_data=distribution_data,
+        accuracies=accuracies,
+        reports=reports
     )
 
 
@@ -446,7 +455,7 @@ def export_history():
 
 @app.route("/dataset")
 def dataset_view():
-    return render_template("dataset.html")
+    return redirect(url_for("landing"))
 
 
 if __name__ == "__main__":

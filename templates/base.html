@@ -40,8 +40,6 @@
             class="{% if request.endpoint == 'evaluation' %}active{% endif %}">Evaluasi Model</a></li>
         <li><a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">Riwayat
             Database</a></li>
-        <li><a href="{{ url_for('dataset_view') }}"
-            class="{% if request.endpoint == 'dataset_view' %}active{% endif %}">Dataset & Info</a></li>
       </ul>
     </div>
   </nav>

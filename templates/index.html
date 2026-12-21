@@ -30,11 +30,11 @@
       <label for="model_choice" class="form-label">Pilih Algoritma Klasifikasi:</label>
       <select id="model_choice" name="model_choice" class="form-select" style="font-weight: 600;">
         <option value="rf" {% if form_data and form_data.model_choice=='rf' %}selected{% endif %}>Random Forest
-          (Akurasi: 84.8% - Rekomendasi)</option>
+          (Akurasi: 84.4%)</option>
         <option value="c45" {% if form_data and form_data.model_choice=='c45' %}selected{% endif %}>C4.5 Decision
-          Tree (Entropy, Akurasi: 84.8%)</option>
+          Tree (Akurasi: 85.6%)</option>
         <option value="knn" {% if form_data and form_data.model_choice=='knn' %}selected{% endif %}>K-Nearest
-          Neighbor / KNN (k=5, Akurasi: 77.8%)</option>
+          Neighbor / KNN (Akurasi: 82.6%)</option>
         <option value="all" {% if form_data and form_data.model_choice=='all' %}selected{% endif %}>Bandingkan Ketiga
           Model Sekaligus (Multi-Model Comparison)</option>
       </select>

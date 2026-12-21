@@ -5,27 +5,29 @@
 {% block content %}
 <div class="page-header">
   <h1>📊 Evaluasi & Perbandingan Model Klasifikasi</h1>
-  <p>Analisis komparatif kinerja algoritma Random Forest, C4.5 (Decision Tree), dan K-Nearest Neighbor pada 500 sampel data uji (Test Set).</p>
+  <p>Analisis komparatif kinerja algoritma Random Forest, C4.5 (Decision Tree), dan K-Nearest Neighbor pada 500 sampel
+    data uji (Test Set).</p>
 </div>
 
 <!-- Accuracy Stat Cards -->
 <div class="grid-3" style="margin-bottom: 2rem;">
   <div class="stat-card" style="border-top: 4px solid var(--accent-2);">
-    <div class="stat-label">🌲 Random Forest (100 Trees)</div>
-    <div class="stat-value">84.80%</div>
-    <div style="font-size: 0.8rem; color: var(--green-1); font-weight: 500; margin-top: 0.25rem;">Akurasi Tertinggi (Tie)</div>
+    <div class="stat-label">Random Forest (Tuned, 300 Trees)</div>
+    <div class="stat-value">{{ '%.2f%%' | format(accuracies.rf * 100) }}</div>
+    <div style="font-size: 0.8rem; color: var(--green-1); font-weight: 500; margin-top: 0.25rem;">Akurasi Test Set</div>
   </div>
 
   <div class="stat-card" style="border-top: 4px solid var(--blue-2);">
-    <div class="stat-label">🌳 C4.5 / Decision Tree (Entropy)</div>
-    <div class="stat-value">84.80%</div>
-    <div style="font-size: 0.8rem; color: var(--green-1); font-weight: 500; margin-top: 0.25rem;">Akurasi Tertinggi (Tie)</div>
+    <div class="stat-label">C4.5 / Decision Tree (Tuned, Balanced)</div>
+    <div class="stat-value">{{ '%.2f%%' | format(accuracies.c45 * 100) }}</div>
+    <div style="font-size: 0.8rem; color: var(--blue-1); font-weight: 500; margin-top: 0.25rem;">Akurasi Test Set</div>
   </div>
 
   <div class="stat-card" style="border-top: 4px solid var(--text-4);">
-    <div class="stat-label">📍 K-Nearest Neighbor (k=5)</div>
-    <div class="stat-value">77.80%</div>
-    <div style="font-size: 0.8rem; color: var(--yellow-1); font-weight: 500; margin-top: 0.25rem;">-7.00% Perbedaan</div>
+    <div class="stat-label">K-Nearest Neighbor (Tuned, k=3)</div>
+    <div class="stat-value">{{ '%.2f%%' | format(accuracies.knn * 100) }}</div>
+    <div style="font-size: 0.8rem; color: var(--yellow-1); font-weight: 500; margin-top: 0.25rem;">Akurasi Test Set
+    </div>
   </div>
 </div>
 
@@ -49,13 +51,16 @@
 <div class="card">
   <h2 class="card-title">🧩 Confusion Matrix Tiap Model</h2>
   <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    Matriks kebingungan menunjukkan distribusi klasifikasi benar (diagonal utama) dan kesalahan prediksi antar kelas (E, ET, T, M).
+    Matriks kebingungan menunjukkan distribusi klasifikasi benar (diagonal utama) dan kesalahan prediksi antar kelas (E,
+    ET, T, M).
   </p>
 
   <div class="grid-3">
     {% for model_key, cm_info in confusion_matrices.items() %}
-    <div style="background-color: var(--bg-card-subtle); border-radius: var(--radius-md); padding: 1.25rem; border: 1px solid var(--border-subtle);">
-      <h3 style="font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 1rem; color: var(--text-primary);">
+    <div
+      style="background-color: var(--bg-card-subtle); border-radius: var(--radius-md); padding: 1.25rem; border: 1px solid var(--border-subtle);">
+      <h3
+        style="font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 1rem; color: var(--text-primary);">
         {{ cm_info.title }}
       </h3>
       <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem;">
@@ -72,10 +77,12 @@
           {% for row in cm_info.matrix %}
           {% set row_idx = loop.index0 %}
           <tr style="border-bottom: 1px solid var(--border-subtle);">
-            <th style="padding: 0.45rem; background-color: var(--bg-card); font-weight: 700;">{{ ['E', 'ET', 'M', 'T'][row_idx] }}</th>
+            <th style="padding: 0.45rem; background-color: var(--bg-card); font-weight: 700;">{{ ['E', 'ET', 'M',
+              'T'][row_idx] }}</th>
             {% for val in row %}
             {% set col_idx = loop.index0 %}
-            <td style="padding: 0.45rem; {% if row_idx == col_idx %}background-color: var(--active-2); font-weight: 500; color: var(--accent-1);{% endif %}">
+            <td
+              style="padding: 0.45rem; {% if row_idx == col_idx %}background-color: var(--active-2); font-weight: 500; color: var(--accent-1);{% endif %}">
               {{ val }}
             </td>
             {% endfor %}
@@ -91,7 +98,7 @@
 <!-- Detailed Classification Report -->
 <div class="card">
   <h2 class="card-title">📋 Laporan Metrik Detail (Precision, Recall, F1-Score)</h2>
-  
+
   <div class="table-responsive">
     <table class="custom-table">
       <thead>
@@ -105,68 +112,33 @@
         </tr>
       </thead>
       <tbody>
-        <!-- Random Forest -->
-        <tr>
+        {% set model_rows = [
+        ('rf', 'Random Forest', ''),
+        ('c45', 'C4.5 Decision Tree', 'border-top: 2px solid var(--border-medium);'),
+        ('knn', 'K-Nearest Neighbor (k=3)', 'border-top: 2px solid var(--border-medium);')
+        ] %}
+        {% set class_rows = [
+        ('E', 'E (Everyone)'),
+        ('ET', 'ET (Everyone 10+)'),
+        ('M', 'M (Mature 17+)'),
+        ('T', 'T (Teen)')
+        ] %}
+        {% for m_key, m_label, row_style in model_rows %}
+        {% for cls_code, cls_label in class_rows %}
+        <tr {% if loop.first and row_style %}style="{{ row_style }}" {% endif %}>
+          {% if loop.first %}
           <td rowspan="4" style="font-weight: 700; vertical-align: middle; background-color: var(--bg-card-subtle);">
-            Random Forest
+            {{ m_label }}
           </td>
-          <td><span class="badge-pill badge-E">E (Everyone)</span></td>
-          <td>0.94</td><td>0.96</td><td>0.95</td><td>100</td>
+          {% endif %}
+          <td><span class="badge-pill badge-{{ cls_code }}">{{ cls_label }}</span></td>
+          <td>{{ '%.2f' | format(reports[m_key][cls_code]['precision']) }}</td>
+          <td>{{ '%.2f' | format(reports[m_key][cls_code]['recall']) }}</td>
+          <td>{{ '%.2f' | format(reports[m_key][cls_code]['f1-score']) }}</td>
+          <td>{{ reports[m_key][cls_code]['support'] | int }}</td>
         </tr>
-        <tr>
-          <td><span class="badge-pill badge-ET">ET (Everyone 10+)</span></td>
-          <td>0.86</td><td>0.88</td><td>0.87</td><td>126</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-M">M (Mature 17+)</span></td>
-          <td>0.90</td><td>0.61</td><td>0.73</td><td>90</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-T">T (Teen)</span></td>
-          <td>0.78</td><td>0.88</td><td>0.83</td><td>184</td>
-        </tr>
-
-        <!-- C4.5 -->
-        <tr style="border-top: 2px solid var(--border-medium);">
-          <td rowspan="4" style="font-weight: 700; vertical-align: middle; background-color: var(--bg-card-subtle);">
-            C4.5 Decision Tree
-          </td>
-          <td><span class="badge-pill badge-E">E (Everyone)</span></td>
-          <td>0.94</td><td>0.95</td><td>0.95</td><td>100</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-ET">ET (Everyone 10+)</span></td>
-          <td>0.82</td><td>0.88</td><td>0.85</td><td>126</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-M">M (Mature 17+)</span></td>
-          <td>0.86</td><td>0.73</td><td>0.79</td><td>90</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-T">T (Teen)</span></td>
-          <td>0.81</td><td>0.83</td><td>0.82</td><td>184</td>
-        </tr>
-
-        <!-- KNN -->
-        <tr style="border-top: 2px solid var(--border-medium);">
-          <td rowspan="4" style="font-weight: 700; vertical-align: middle; background-color: var(--bg-card-subtle);">
-            K-Nearest Neighbor (k=5)
-          </td>
-          <td><span class="badge-pill badge-E">E (Everyone)</span></td>
-          <td>0.84</td><td>0.97</td><td>0.90</td><td>100</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-ET">ET (Everyone 10+)</span></td>
-          <td>0.80</td><td>0.84</td><td>0.82</td><td>126</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-M">M (Mature 17+)</span></td>
-          <td>0.89</td><td>0.69</td><td>0.78</td><td>90</td>
-        </tr>
-        <tr>
-          <td><span class="badge-pill badge-T">T (Teen)</span></td>
-          <td>0.80</td><td>0.79</td><td>0.79</td><td>184</td>
-        </tr>
+        {% endfor %}
+        {% endfor %}
       </tbody>
     </table>
   </div>
@@ -181,54 +153,54 @@
   new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: ['Random Forest (100 Trees)', 'C4.5 Decision Tree', 'K-Nearest Neighbor (k=5)'],
+      labels: ['Random Forest (Tuned, 300 Trees)', 'C4.5 Decision Tree (Tuned)', 'K-Nearest Neighbor (Tuned, k=3)'],
       datasets: [{
         label: 'Akurasi Pengujian',
-        data: [0.8480, 0.8480, 0.7780],
-        backgroundColor: [
-          '#b78bfa',
-          '#6eb6e5',
-          '#7a7a7a'
-        ],
-        borderRadius: 0,
-        barPercentage: 0.65,
-        categoryPercentage: 0.75
+        data: [{{ accuracies.rf }}, {{ accuracies.c45 }}, {{ accuracies.knn }}],
+    backgroundColor: [
+    '#b78bfa',
+    '#6eb6e5',
+    '#7a7a7a'
+  ],
+    borderRadius: 0,
+    barPercentage: 0.65,
+    categoryPercentage: 0.75
       }]
     },
     options: {
-      responsive: true,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return 'Akurasi: ' + (context.raw * 100).toFixed(2) + '%';
-            }
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            return 'Akurasi: ' + (context.raw * 100).toFixed(2) + '%';
           }
         }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: 1.0,
-          ticks: {
-            color: '#9e9e9e',
-            font: { family: "'DM Mono', monospace" },
-            callback: function(value) {
-              return (value * 100) + '%';
-            }
-          },
-          grid: { color: 'rgba(255, 255, 255, 0.08)' }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 1.0,
+        ticks: {
+          color: '#9e9e9e',
+          font: { family: "'DM Mono', monospace" },
+          callback: function (value) {
+            return (value * 100) + '%';
+          }
         },
-        x: {
-          ticks: {
-            color: '#d4d4d4',
-            font: { family: "'DM Mono', monospace" }
-          },
-          grid: { display: false }
-        }
+        grid: { color: 'rgba(255, 255, 255, 0.08)' }
+      },
+      x: {
+        ticks: {
+          color: '#d4d4d4',
+          font: { family: "'DM Mono', monospace" }
+        },
+        grid: { display: false }
       }
     }
+  }
   });
 
   // Render Prediction Distribution vs Actual Chart

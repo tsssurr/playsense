@@ -31,9 +31,9 @@
       <div class="form-group">
         <label for="batch_model" class="form-label">Model yang Digunakan:</label>
         <select id="batch_model" name="batch_model" class="form-select">
-          <option value="rf">Random Forest (Akurasi: 84.8%)</option>
-          <option value="c45">C4.5 Decision Tree (Akurasi: 84.8%)</option>
-          <option value="knn">K-Nearest Neighbor / KNN (Akurasi: 77.8%)</option>
+          <option value="rf">Random Forest (Akurasi: 84.4%)</option>
+          <option value="c45">C4.5 Decision Tree (Akurasi: 85.6%)</option>
+          <option value="knn">K-Nearest Neighbor / KNN (Akurasi: 82.6%)</option>
         </select>
       </div>
 
@@ -47,8 +47,9 @@
   <div class="card">
     <h2 class="card-title">Panduan & Template Format</h2>
     <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.25rem;">
-      Pastikan file CSV memiliki kolom <code>title</code>, <code>console</code>, serta kolom-kolom deskriptor (nilai 0
-      atau 1) seperti <code>violence</code>, <code>blood</code>, <code>language</code>, dsb.
+      Pastikan file CSV memiliki kolom <code>title</code> (opsional untuk label game) serta kolom-kolom deskriptor
+      (nilai 0 atau 1) seperti <code>violence</code>, <code>blood</code>, <code>language</code>, dsb. Kolom <code>console</code>
+      diabaikan oleh model.
     </p>
 
     <div
@@ -86,7 +87,6 @@
         <tr>
           <th>No</th>
           <th>Judul Game</th>
-          <th>Platform</th>
           <th>Prediksi Rating</th>
           <th>Keterangan Rating</th>
         </tr>
@@ -96,7 +96,6 @@
         <tr>
           <td>{{ loop.index }}</td>
           <td style="font-weight: 600;">{{ row.title }}</td>
-          <td>{{ 'Console' if row.console == 1 else 'PC/Non-Console' }}</td>
           <td>
             <span class="badge-pill badge-{{ row.predicted_rating }}">
               {{ row.predicted_rating }}
